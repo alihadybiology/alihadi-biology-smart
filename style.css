@@ -1,43 +1,51 @@
 body {
   font-family: "Tajawal", sans-serif;
-  background: #eaf6e3;
+  background: #e9fbe7;
   margin: 0;
   padding: 0;
   direction: rtl;
 }
 
+/* الزر العائم */
 #open-btn {
   position: fixed;
   bottom: 20px;
-  right: 20px;
-  background: #8fd19e;
+  left: 20px;
+  background: #9be49b;
   color: white;
   border: none;
   font-size: 1.8rem;
   border-radius: 50%;
-  width: 60px;
-  height: 60px;
+  width: 65px;
+  height: 65px;
   cursor: pointer;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  animation: rotate 8s linear infinite;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }
 
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* نافذة المساعد */
 #chat-screen {
   position: fixed;
-  bottom: 90px;
-  right: 20px;
-  width: 320px;
-  max-height: 500px;
-  background: white;
-  border-radius: 16px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  bottom: 100px;
+  left: 20px;
+  width: 90%;
+  max-width: 370px;
+  max-height: 80%;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  z-index: 999;
 }
 
-.hidden {
-  display: none;
-}
+.hidden { display: none; }
 
 header {
   background: #6bbf73;
@@ -45,6 +53,7 @@ header {
   text-align: center;
   padding: 10px;
   font-weight: bold;
+  border-radius: 20px 20px 0 0;
 }
 
 #messages {
@@ -54,30 +63,33 @@ header {
   font-size: 0.95rem;
 }
 
-footer {
+/* أزرار الاقتراحات */
+#suggestions {
   display: flex;
-  border-top: 1px solid #ccc;
-}
-
-footer input {
-  flex: 1;
+  flex-wrap: wrap;
+  gap: 6px;
   padding: 8px;
-  border: none;
-  outline: none;
-  font-size: 0.95rem;
+  border-top: 1px solid #eee;
 }
 
-footer button {
-  background: #6bbf73;
-  color: white;
-  border: none;
-  padding: 8px 12px;
+.suggest-btn {
+  background: #defbe0;
+  border: 1px solid #b4e8b4;
+  border-radius: 12px;
+  padding: 6px 10px;
   cursor: pointer;
+  font-size: 0.85rem;
+  transition: background 0.2s;
 }
 
+.suggest-btn:hover {
+  background: #c8f3ca;
+}
+
+/* الرسائل */
 .user-msg {
   text-align: right;
-  background: #d6f5d6;
+  background: #d2f8d2;
   margin: 5px;
   padding: 6px 10px;
   border-radius: 10px;
@@ -85,8 +97,28 @@ footer button {
 
 .bot-msg {
   text-align: left;
-  background: #e9f9ea;
+  background: #eefbe9;
   margin: 5px;
   padding: 6px 10px;
   border-radius: 10px;
+}
+
+footer {
+  display: flex;
+  border-top: 1px solid #ddd;
+}
+
+footer input {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  outline: none;
+}
+
+footer button {
+  background: #6bbf73;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  cursor: pointer;
 }
