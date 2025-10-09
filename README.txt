@@ -1,0 +1,1 @@
+رفع إلى GitHub ثم Render. اضف OPENAI_API_KEY في Environment.

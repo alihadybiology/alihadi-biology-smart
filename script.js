@@ -1,0 +1,1 @@
+document.getElementById('open-btn').addEventListener('click',()=>{document.getElementById('chat-screen').classList.toggle('hidden')});

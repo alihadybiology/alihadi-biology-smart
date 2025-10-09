@@ -1,0 +1,1 @@
+:root{--green:#22c55e}body{font-family:Arial;margin:0;direction:rtl}#open-btn{position:fixed;left:18px;bottom:18px;width:64px;height:64px;border-radius:50%;background:var(--green);color:#fff;border:none;font-size:28px}
