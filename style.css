@@ -1,1 +1,92 @@
-:root{--green:#22c55e}body{font-family:Arial;margin:0;direction:rtl}#open-btn{position:fixed;left:18px;bottom:18px;width:64px;height:64px;border-radius:50%;background:var(--green);color:#fff;border:none;font-size:28px}
+body {
+  font-family: "Tajawal", sans-serif;
+  background: #eaf6e3;
+  margin: 0;
+  padding: 0;
+  direction: rtl;
+}
+
+#open-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #8fd19e;
+  color: white;
+  border: none;
+  font-size: 1.8rem;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+#chat-screen {
+  position: fixed;
+  bottom: 90px;
+  right: 20px;
+  width: 320px;
+  max-height: 500px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.hidden {
+  display: none;
+}
+
+header {
+  background: #6bbf73;
+  color: white;
+  text-align: center;
+  padding: 10px;
+  font-weight: bold;
+}
+
+#messages {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+  font-size: 0.95rem;
+}
+
+footer {
+  display: flex;
+  border-top: 1px solid #ccc;
+}
+
+footer input {
+  flex: 1;
+  padding: 8px;
+  border: none;
+  outline: none;
+  font-size: 0.95rem;
+}
+
+footer button {
+  background: #6bbf73;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.user-msg {
+  text-align: right;
+  background: #d6f5d6;
+  margin: 5px;
+  padding: 6px 10px;
+  border-radius: 10px;
+}
+
+.bot-msg {
+  text-align: left;
+  background: #e9f9ea;
+  margin: 5px;
+  padding: 6px 10px;
+  border-radius: 10px;
+}
