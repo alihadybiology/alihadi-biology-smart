@@ -1,35 +1,64 @@
-// زر الفتح
-const openBtn = document.getElementById('open-btn');
-const chatScreen = document.getElementById('chat-screen');
-const sendBtn = document.getElementById('send');
-const input = document.getElementById('q');
-const messages = document.getElementById('messages');
+const openBtn = document.getElementById("open-btn");
+const chatScreen = document.getElementById("chat-screen");
+const sendBtn = document.getElementById("send");
+const input = document.getElementById("q");
+const messages = document.getElementById("messages");
+const suggestions = document.getElementById("suggestions");
 
-// إظهار نافذة المساعد
-openBtn.addEventListener('click', () => {
-  chatScreen.classList.toggle('hidden');
+const exampleQuestions = [
+  "ما هي مكونات الخلية؟",
+  "ما الفرق بين الخلية النباتية والحيوانية؟",
+  "اشرح عملية البناء الضوئي",
+  "ما وظيفة القلب؟",
+  "كيف تتنفس النباتات؟"
+];
+
+function loadSuggestions() {
+  suggestions.innerHTML = "";
+  exampleQuestions.forEach(q => {
+    const btn = document.createElement("button");
+    btn.textContent = q;
+    btn.className = "suggest-btn";
+    btn.onclick = () => {
+      input.value = q;
+      sendBtn.click();
+    };
+    suggestions.appendChild(btn);
+  });
+}
+
+// فتح المساعد
+openBtn.addEventListener("click", () => {
+  chatScreen.classList.toggle("hidden");
+  if (!chatScreen.classList.contains("hidden")) loadSuggestions();
 });
 
-// عند الضغط على إرسال
-sendBtn.addEventListener('click', () => {
+// إرسال السؤال
+sendBtn.addEventListener("click", () => {
   const question = input.value.trim();
-  if (question === '') return;
+  if (question === "") return;
 
-  addMessage(question, 'user');
-  input.value = '';
+  addMessage(question, "user");
+  input.value = "";
 
-  // محاكاة إجابة المساعد الذكي
   setTimeout(() => {
-    const answer = `🔬 إجابة ذكية عن: "${question}"`;
-    addMessage(answer, 'bot');
-  }, 800);
+    const answer = generateAnswer(question);
+    addMessage(answer, "bot");
+  }, 900);
 });
 
-// إضافة رسالة إلى الشاشة
 function addMessage(text, sender) {
-  const msg = document.createElement('div');
-  msg.className = sender === 'user' ? 'user-msg' : 'bot-msg';
+  const msg = document.createElement("div");
+  msg.className = sender === "user" ? "user-msg" : "bot-msg";
   msg.textContent = text;
   messages.appendChild(msg);
   messages.scrollTop = messages.scrollHeight;
+}
+
+function generateAnswer(q) {
+  // محاكاة الإجابات
+  if (q.includes("خلية")) return "الخلية هي الوحدة الأساسية لبناء الكائنات الحية.";
+  if (q.includes("قلب")) return "القلب يضخ الدم في جميع أنحاء الجسم للحفاظ على الحياة.";
+  if (q.includes("نبات")) return "النباتات تتنفس من خلال الثغور في أوراقها.";
+  return "إجابة ذكية قيد التحليل 🧠...";
 }
