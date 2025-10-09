@@ -1,16 +1,14 @@
 {
   "name": "alihadi-bioassistant",
   "version": "1.0.0",
-  "description": "المساعد الذكي في الأحياء",
+  "description": "المساعد الذكي في الأحياء للطلاب، يجيب على الأسئلة ويدعم الصور التعليمية.",
   "main": "server.js",
-  "type": "module",
   "scripts": {
-    "start": "node/server.js"
+    "start": "node server.js"
   },
   "dependencies": {
     "express": "^4.18.2",
-    "cors": "^2.8.5",
-    "openai": "^4.0.0",
-    "dotenv": "^16.4.5"
+    "dotenv": "^16.3.1",
+    "openai": "^4.0.0"
   }
 }
